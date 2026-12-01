@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>Codifyre AI - Charge Capture Audit</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--mut:#8b949e;--acc:#58a6ff;--bad:#f85149;--warn:#d29922;--ok:#3fb950;--bd:#30363d}
+body.light{--bg:#f6f8fa;--card:#fff;--fg:#1f2328;--mut:#59636e;--acc:#0969da;--bad:#cf222e;--warn:#9a6700;--ok:#1a7f37;--bd:#d0d7de}
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd)}
+h1{font-size:18px;margin:0}h2{font-size:13px;margin:0 0 12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+button{background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:6px 12px;cursor:pointer}
+main{padding:24px 28px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px}.wide{grid-column:1/-1}
+.kpis{grid-column:1/-1;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.kpi b{display:block;font-size:24px;margin-top:4px}.muted{color:var(--mut)}
+.col{display:flex;align-items:flex-end;gap:14px;height:190px;padding-top:10px}
+.col div{flex:1;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.col i{display:block;border-radius:4px 4px 0 0;background:var(--acc)}.col .o i{background:var(--warn)}.col .r i{background:var(--bad)}
+.col small{color:var(--mut)}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 6px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+td.n,th.n{text-align:right}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.scroll{overflow-x:auto}footer{padding:18px 28px;color:var(--mut)}
+
+.pill{padding:2px 8px;border-radius:10px;font-size:12px;border:1px solid var(--bd)}
+.sev-high{color:var(--bad)}.sev-medium{color:var(--warn)}.sev-low{color:var(--mut)}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0}.bar span{width:170px;color:var(--mut)}
+.bar div{flex:1;background:var(--bd);border-radius:4px;height:14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.bar b{width:34px;text-align:right}
+</style></head><body>
+<header><h1>Codifyre AI &middot; Charge Capture Audit</h1><button id="theme-toggle" type="button">Light</button></header>
+<main><section class="kpis"><div class='card kpi'><span class='muted'>Encounters</span><b>120</b></div><div class='card kpi'><span class='muted'>Flagged</span><b>10</b></div><div class='card kpi'><span class='muted'>Clean rate</span><b>91.7%</b></div><div class='card kpi'><span class='muted'>Findings</span><b>13</b></div><div class='card kpi'><span class='muted'>Revenue at risk</span><b>$997.00</b></div><div class='card kpi'><span class='muted'>Overbilling</span><b>$450.00</b></div></section>
+<section class="card"><h2>Findings by type</h2><div class='bar'><span>no charges</span><div><i style='width:100%'></i></div><b>3</b></div><div class='bar'><span>missed charge</span><div><i style='width:100%'></i></div><b>3</b></div><div class='bar'><span>orphan charge</span><div><i style='width:33%'></i></div><b>1</b></div><div class='bar'><span>charge before dos</span><div><i style='width:33%'></i></div><b>1</b></div><div class='bar'><span>unsupported charge</span><div><i style='width:33%'></i></div><b>1</b></div><div class='bar'><span>duplicate charge</span><div><i style='width:33%'></i></div><b>1</b></div><div class='bar'><span>late charge</span><div><i style='width:33%'></i></div><b>1</b></div><div class='bar'><span>zero amount</span><div><i style='width:33%'></i></div><b>1</b></div><div class='bar'><span>missing companion</span><div><i style='width:33%'></i></div><b>1</b></div></section>
+<section class="card"><h2>By provider</h2><table><tr><th>Provider</th><th class="n">Enc.</th><th class="n">Findings</th><th class="n">Per 100</th><th class="n">At risk</th></tr><tr><td>Dr. Okafor</td><td class='n'>33</td><td class='n'>9</td><td class='n'>27.3</td><td class='n'>$816.00</td></tr><tr><td>Dr. Rao</td><td class='n'>26</td><td class='n'>2</td><td class='n'>7.7</td><td class='n'>$139.00</td></tr><tr><td>Dr. Whitfield</td><td class='n'>31</td><td class='n'>1</td><td class='n'>3.2</td><td class='n'>$42.00</td></tr><tr><td>(unknown)</td><td class='n'>0</td><td class='n'>1</td><td class='n'></td><td class='n'>$0.00</td></tr><tr><td>NP Lindqvist</td><td class='n'>30</td><td class='n'>0</td><td class='n'>0.0</td><td class='n'>$0.00</td></tr></table></section>
+<section class="card wide"><h2>Top findings (13 of 13)</h2><div class="scroll"><table><tr><th>Severity</th><th>Type</th><th>Encounter</th><th>DOS</th><th>Provider</th><th>CPT</th><th class="n">Amount</th><th>Detail</th></tr><tr><td><span class='pill sev-high'>high</span></td><td>no charges</td><td>E3003</td><td>2026-11-14</td><td>Dr. Okafor</td><td>99395,90471,90686</td><td class='n'>$310.00</td><td>3 documented service(s), nothing billed</td></tr><tr><td><span class='pill sev-high'>high</span></td><td>no charges</td><td>E3001</td><td>2026-11-07</td><td>Dr. Okafor</td><td>99203,36415,85025,80053</td><td class='n'>$229.00</td><td>4 documented service(s), nothing billed</td></tr><tr><td><span class='pill sev-high'>high</span></td><td>missed charge</td><td>E3004</td><td>2026-11-06</td><td>Dr. Okafor</td><td>99214</td><td class='n'>$190.00</td><td>documented but not billed</td></tr><tr><td><span class='pill sev-high'>high</span></td><td>unsupported charge</td><td>E3005</td><td>2026-11-19</td><td>Dr. Okafor</td><td>99214</td><td class='n'>$190.00</td><td>billed but not documented</td></tr><tr><td><span class='pill sev-high'>high</span></td><td>no charges</td><td>E3002</td><td>2026-11-14</td><td>Dr. Rao</td><td>99213</td><td class='n'>$130.00</td><td>1 documented service(s), nothing billed</td></tr><tr><td><span class='pill sev-high'>high</span></td><td>duplicate charge</td><td>E3005</td><td>2026-11-19</td><td>Dr. Okafor</td><td>99213</td><td class='n'>$130.00</td><td>billed 2 times with 1 unit(s)</td></tr><tr><td><span class='pill sev-high'>high</span></td><td>orphan charge</td><td>E9999</td><td></td><td></td><td>99213</td><td class='n'>$130.00</td><td>charge references an unknown encounter</td></tr><tr><td><span class='pill sev-high'>high</span></td><td>missed charge</td><td>E3014</td><td>2026-11-02</td><td>Dr. Okafor</td><td>93000</td><td class='n'>$45.00</td><td>documented but not billed</td></tr><tr><td><span class='pill sev-high'>high</span></td><td>missed charge</td><td>E3045</td><td>2026-11-10</td><td>Dr. Whitfield</td><td>96372</td><td class='n'>$42.00</td><td>documented but not billed</td></tr><tr><td><span class='pill sev-medium'>medium</span></td><td>missing companion</td><td>E3051</td><td>2026-11-25</td><td>Dr. Okafor</td><td>J1030</td><td class='n'>$42.00</td><td>drug billed without an administration code</td></tr><tr><td><span class='pill sev-medium'>medium</span></td><td>zero amount</td><td>E3026</td><td>2026-11-19</td><td>Dr. Rao</td><td>81002</td><td class='n'>$9.00</td><td>charge line has no amount</td></tr><tr><td><span class='pill sev-medium'>medium</span></td><td>charge before dos</td><td>E3004</td><td>2026-11-06</td><td>Dr. Okafor</td><td>71046</td><td class='n'>$0.00</td><td>charge date 2026-11-04 is before DOS 2026-11-06</td></tr><tr><td><span class='pill sev-low'>low</span></td><td>late charge</td><td>E3017</td><td>2026-11-18</td><td>Dr. Okafor</td><td>85025</td><td class='n'>$18.00</td><td>entered 31 days after DOS</td></tr></table></div></section>
+</main><footer>Generated by Codifyre AI Charge Capture Audit. Synthetic sample data.</footer>
+<script>
+const b=document.body,t=document.getElementById('theme-toggle');
+function get(){try{return localStorage.getItem('codifyre-theme')}catch(e){return null}}
+function put(v){try{localStorage.setItem('codifyre-theme',v)}catch(e){}}
+function lbl(){t.textContent=b.classList.contains('light')?'\u263E Dark':'\u2600 Light'}
+if(get()==='light')b.classList.add('light');
+lbl();
+t.addEventListener('click',function(){b.classList.toggle('light');put(b.classList.contains('light')?'light':'dark');lbl()});
+</script></body></html>
